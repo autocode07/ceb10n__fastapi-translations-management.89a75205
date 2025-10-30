@@ -34,7 +34,7 @@ You can find the reference in `Contributing`_.
 """
 
 
-class Summary(BaseModel):
+class Summary():
     lang: str
     files_analyzed: int = 0
     files_translated: int = 0
