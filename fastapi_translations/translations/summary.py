@@ -150,9 +150,6 @@ class Summary(BaseModel):
         if doc.translation_exists:
             self.files_translated += 1
 
-        if not doc.translation_exists:
-            self.files_missing_translation += 1
-
         if doc.translation_is_outdated:
             self.files_outdated += 1
 
