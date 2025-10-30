@@ -143,19 +143,6 @@ class Summary(BaseModel):
 
         return False
 
-    def append_document(self, doc: Document) -> None:
-        self.files.append(doc)
-        self.files_analyzed += 1
-
-        if doc.translation_exists:
-            self.files_translated += 1
-
-        if not doc.translation_exists:
-            self.files_missing_translation += 1
-
-        if doc.translation_is_outdated:
-            self.files_outdated += 1
-
     def first_outdated_files(self, lenght: int = 10) -> list[Document]:
         return list(filter(lambda d: d.translation_is_outdated, self.files))[
             :lenght
